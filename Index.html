@@ -1,0 +1,718 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saturn King — World of Creation</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Space Grotesk (Display) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            cosmic: {
+              bg: '#090914',
+              deep: '#0f0c29',
+              gold: '#FFD700',
+              purple: '#A855F7',
+              cyan: '#06B6D4',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Cosmic Background & Subtle Animated Starfield */
+    body {
+      background-color: #090914;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(255, 215, 0, 0.08) 0%, transparent 45%);
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    .stars-layer {
+      background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, #fff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 80px 120px, #FFD700, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 160px 60px, #06B6D4, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 240px 180px, #A855F7, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 320px 90px, #ffffff, rgba(0,0,0,0));
+      background-size: 360px 240px;
+      animation: twinkle 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; }
+      100% { opacity: 0.9; }
+    }
+
+    /* Floating Saturn Planet Animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-6deg); }
+      50% { transform: translateY(-14px) rotate(-2deg); }
+    }
+
+    .animate-float-saturn {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* Orbit Pulse */
+    @keyframes ringPulse {
+      0%, 100% { filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.45)); }
+      50% { filter: drop-shadow(0 0 32px rgba(168, 85, 247, 0.7)); }
+    }
+
+    .saturn-glow {
+      animation: ringPulse 5s ease-in-out infinite;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(15, 12, 41, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 215, 0, 0.45);
+      box-shadow: 0 14px 36px -10px rgba(168, 85, 247, 0.35), 0 0 20px rgba(255, 215, 0, 0.12);
+    }
+
+    /* Text Gradient */
+    .text-cosmic-gradient {
+      background: linear-gradient(120deg, #FFD700 0%, #A855F7 52%, #06B6D4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Active Filter Pill */
+    .filter-btn.active {
+      background: linear-gradient(120deg, #FFD700, #A855F7);
+      color: #090914;
+      font-weight: 700;
+      border-color: transparent;
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
+    }
+
+    /* Modal Fade */
+    .modal-backdrop {
+      background: rgba(5, 5, 15, 0.84);
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-400 selection:text-slate-950">
+
+  <!-- Animated Starfield Overlay -->
+  <div class="stars-layer fixed inset-0 pointer-events-none z-0"></div>
+
+  <!-- 1. STICKY NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#090914]/80 backdrop-blur-lg">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400/20 via-purple-500/20 to-cyan-400/20 border border-amber-400/40 flex items-center justify-center shadow-[0_0_15px_rgba(255,215,0,0.2)] group-hover:scale-105 transition">
+          <!-- Ringed Planet SVG Icon -->
+          <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="8" fill="url(#logoGrad)" />
+            <ellipse cx="18" cy="18" rx="15" ry="4.5" transform="rotate(-22 18 18)" stroke="#FFD700" stroke-width="2" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="logoGrad" x1="10" y1="10" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFD700"/>
+                <stop offset="0.55" stop-color="#A855F7"/>
+                <stop offset="1" stop-color="#06B6D4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="font-display font-bold tracking-wider text-lg sm:text-xl text-white">
+          SATURN <span class="text-amber-400">KING</span>
+        </span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#work" class="hover:text-amber-400 transition">Work</a>
+        <a href="#services" class="hover:text-amber-400 transition">Services</a>
+        <a href="#about" class="hover:text-amber-400 transition">About</a>
+        <a href="#contact" class="hover:text-amber-400 transition">Contact</a>
+      </div>
+
+      <!-- CTA + Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full text-sm font-bold text-[#090914] bg-gradient-to-r from-[#FFD700] via-[#fbbf24] to-[#06B6D4] shadow-[0_0_22px_rgba(255,215,0,0.4)] hover:shadow-[0_0_30px_rgba(6,182,212,0.6)] hover:scale-105 transition">
+          Hire Me
+        </a>
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl border border-white/15 bg-white/5 text-white hover:border-amber-400/50 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-[#090914]/95 px-4 py-4 space-y-2">
+      <a href="#work" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 hover:text-amber-400 transition">Work</a>
+      <a href="#services" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 hover:text-amber-400 transition">Services</a>
+      <a href="#about" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 hover:text-amber-400 transition">About</a>
+      <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 hover:text-amber-400 transition">Contact</a>
+      <a href="#contact" class="mobile-link block text-center mt-2 px-4 py-3 rounded-xl font-bold text-[#090914] bg-gradient-to-r from-[#FFD700] to-[#06B6D4]">Hire Me</a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- 2. HERO SECTION -->
+    <section id="hero" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 lg:pt-24 lg:pb-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-purple-400/40 bg-purple-500/10 text-purple-200 text-xs sm:text-sm font-medium mb-6">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+            Available for Logos, Web Design & Storytelling
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-white">
+            Welcome to <span class="text-cosmic-gradient">Saturn King's</span> World of Creation
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg lg:text-xl text-slate-300 font-medium tracking-wide">
+            Bold Brand Logos <span class="text-amber-400 mx-1.5">•</span> Modern Web Design <span class="text-purple-400 mx-1.5">•</span> Visual Storytelling
+          </p>
+
+          <p class="mt-4 max-w-xl mx-auto lg:mx-0 text-sm sm:text-base text-slate-400 leading-relaxed">
+            Crafting unforgettable visual identities, sleek mobile-first web experiences, and gripping story worlds built to stop the scroll and stand out in any universe.
+          </p>
+
+          <!-- CTAs -->
+          <div class="mt-9 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="#work" class="w-full sm:w-auto px-8 py-3.5 rounded-full font-bold text-[#090914] bg-gradient-to-r from-[#FFD700] via-[#fbbf24] to-[#A855F7] shadow-[0_0_25px_rgba(255,215,0,0.4)] hover:scale-105 transition text-center">
+              View Portfolio
+            </a>
+            <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 rounded-full font-semibold text-white border border-cyan-400/50 bg-cyan-500/10 hover:bg-cyan-500/20 hover:border-cyan-300 shadow-[0_0_20px_rgba(6,182,212,0.18)] transition text-center">
+              Start a Project
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Animated Saturn SVG Graphic -->
+        <div class="lg:col-span-5 flex justify-center items-center">
+          <div class="relative w-72 h-72 sm:w-96 sm:h-96 flex items-center justify-center animate-float-saturn saturn-glow">
+            <!-- Soft Radial Halo -->
+            <div class="absolute inset-8 rounded-full bg-gradient-to-tr from-purple-600/35 via-amber-400/20 to-cyan-400/30 blur-3xl"></div>
+
+            <!-- Main Saturn Planet SVG -->
+            <svg class="relative w-full h-full" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Back Orbit Ring -->
+              <ellipse cx="200" cy="200" rx="165" ry="48" transform="rotate(-18 200 200)" stroke="url(#ringBack)" stroke-width="14" stroke-dasharray="14 6" opacity="0.7" />
+              <!-- Outer Thin Halo Ring -->
+              <ellipse cx="200" cy="200" rx="185" ry="58" transform="rotate(-18 200 200)" stroke="#06B6D4" stroke-width="2" opacity="0.5" />
+
+              <!-- Planet Core -->
+              <circle cx="200" cy="200" r="92" fill="url(#planetSurface)" />
+
+              <!-- Stylized Atmospheric Bands -->
+              <path d="M114 176C155 162 245 162 286 176" stroke="#FFD700" stroke-width="6" stroke-linecap="round" opacity="0.45"/>
+              <path d="M109 204C158 192 242 192 291 204" stroke="#06B6D4" stroke-width="8" stroke-linecap="round" opacity="0.35"/>
+              <path d="M122 234C165 224 235 224 278 234" stroke="#A855F7" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+
+              <!-- Specular Rim Light -->
+              <circle cx="200" cy="200" r="92" stroke="url(#rimLight)" stroke-width="2.5" opacity="0.8"/>
+
+              <!-- Front Orbit Ring Arc -->
+              <path d="M43 250C75 292 335 220 357 150" stroke="url(#ringFront)" stroke-width="16" stroke-linecap="round"/>
+
+              <!-- Orbiting Accent Moons -->
+              <circle cx="88" cy="112" r="9" fill="#FFD700" />
+              <circle cx="326" cy="272" r="7" fill="#06B6D4" />
+              <circle cx="312" cy="96" r="5" fill="#A855F7" />
+
+              <defs>
+                <radialGradient id="planetSurface" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(168 162) rotate(48) scale(165)">
+                  <stop stop-color="#FFD700"/>
+                  <stop offset="0.4" stop-color="#A855F7"/>
+                  <stop offset="0.82" stop-color="#1E1B4B"/>
+                  <stop offset="1" stop-color="#090914"/>
+                </radialGradient>
+                <linearGradient id="ringBack" x1="40" y1="200" x2="360" y2="200" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#A855F7"/>
+                  <stop offset="0.5" stop-color="#06B6D4"/>
+                  <stop offset="1" stop-color="#FFD700"/>
+                </linearGradient>
+                <linearGradient id="ringFront" x1="43" y1="250" x2="357" y2="150" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFD700"/>
+                  <stop offset="0.5" stop-color="#FFFFFF"/>
+                  <stop offset="1" stop-color="#06B6D4"/>
+                </linearGradient>
+                <linearGradient id="rimLight" x1="110" y1="110" x2="290" y2="290" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFD700"/>
+                  <stop offset="1" stop-color="#06B6D4"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SERVICES SECTION -->
+    <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs sm:text-sm uppercase tracking-[0.2em] text-cyan-400 font-semibold">What I Create</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          Creative <span class="text-cosmic-gradient">Services</span>
+        </h2>
+        <p class="mt-3 text-slate-400 text-sm sm:text-base">
+          Every project is crafted to hit hard visually, communicate clearly, and leave a lasting impression.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Service 1 -->
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center mb-6">
+              <svg class="w-7 h-7 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.6 5.3L20 9.1l-4 3.9.9 5.5L12 15.9 7.1 18.5 8 13 4 9.1l5.4-.8L12 3z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white">Bold & Vibrant Logo Design</h3>
+            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+              High-impact visual identities, custom marks, and color palettes engineered to make your brand instantly recognizable across social media and print.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 text-xs font-semibold text-amber-300 tracking-wide">
+            BRAND IDENTITY • VECTOR • MASCOTS
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-purple-500/15 border border-purple-400/40 flex items-center justify-center mb-6">
+              <svg class="w-7 h-7 text-purple-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm4 16h8m-4-4v4" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white">Web Design & Layouts</h3>
+            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+              Clean, modern, mobile-first websites and landing pages with smooth animations, dark/vibrant aesthetics, and effortless navigation.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 text-xs font-semibold text-purple-300 tracking-wide">
+            RESPONSIVE UI • LANDING PAGES • HTML/CSS
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center mb-6">
+              <svg class="w-7 h-7 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.25v13m0-13C10.8 5.48 9.2 5 7.5 5S4.2 5.48 3 6.25v13C4.2 18.48 5.8 18 7.5 18s3.3.48 4.5 1.25m0-13C13.2 5.48 14.8 5 16.5 5c1.7 0 3.3.48 4.5 1.25v13C19.8 18.48 18.2 18 16.5 18c-1.7 0-3.3.48-4.5 1.25" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white">Visual Storytelling & Scripts</h3>
+            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+              15-stage folktales, gripping short horror video scripts, and original creative writing designed to hook viewers from the very first second.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 text-xs font-semibold text-cyan-300 tracking-wide">
+            FOLKTALES • HORROR SHORTS • SCRIPTS
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED PORTFOLIO SHOWCASE -->
+    <section id="work" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs sm:text-sm uppercase tracking-[0.2em] text-amber-400 font-semibold">Selected Works</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+            Featured <span class="text-cosmic-gradient">Portfolio</span>
+          </h2>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap gap-2.5" id="portfolioFilters">
+          <button data-filter="all" class="filter-btn active px-5 py-2 rounded-full text-xs sm:text-sm border border-white/15 bg-white/5 text-slate-200 transition">All</button>
+          <button data-filter="logos" class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm border border-white/15 bg-white/5 text-slate-200 hover:border-amber-400/50 transition">Logos</button>
+          <button data-filter="web" class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm border border-white/15 bg-white/5 text-slate-200 hover:border-purple-400/50 transition">Web</button>
+          <button data-filter="stories" class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm border border-white/15 bg-white/5 text-slate-200 hover:border-cyan-400/50 transition">Stories</button>
+        </div>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7" id="portfolioGrid">
+        <!-- Cards rendered cleanly by JS -->
+      </div>
+    </section>
+
+    <!-- 5. ABOUT SECTION -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="glass-card rounded-3xl p-8 sm:p-12 lg:p-14 border border-white/15 relative overflow-hidden">
+        <!-- Decorative Corner Glow -->
+        <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-purple-600/20 blur-3xl pointer-events-none"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+          <div class="lg:col-span-7">
+            <span class="text-xs sm:text-sm uppercase tracking-[0.2em] text-purple-300 font-semibold">About the Creator</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+              Design That Shouts. <span class="text-cosmic-gradient">Stories That Stay.</span>
+            </h2>
+            <p class="mt-5 text-slate-300 leading-relaxed text-sm sm:text-base">
+              I'm <strong class="text-amber-400">Saturn King</strong> — a creative digital designer, web builder, and storyteller obsessed with bold aesthetics and relentless resourcefulness. Whether I'm crafting a vibrant brand logo, structuring a mobile-first site, or writing a suspenseful 15-stage folktale, my rule is simple: <em>never blend in when you were built to orbit above the noise.</em>
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-5 flex items-center gap-4">
+              <div class="text-2xl font-display font-bold text-amber-400">100%</div>
+              <div class="text-sm text-slate-300 font-medium">Original Concepts</div>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-5 flex items-center gap-4">
+              <div class="text-2xl font-display font-bold text-purple-400">BOLD</div>
+              <div class="text-sm text-slate-300 font-medium">Vibrant & Memorable Style</div>
+            </div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-5 flex items-center gap-4">
+              <div class="text-2xl font-display font-bold text-cyan-400">FAST</div>
+              <div class="text-sm text-slate-300 font-medium">Reliable Turnaround</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT / CTA SECTION -->
+    <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <!-- Left Info -->
+        <div class="lg:col-span-5 flex flex-col justify-center">
+          <span class="text-xs sm:text-sm uppercase tracking-[0.2em] text-cyan-400 font-semibold">Start a Project</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+            Let's Build Something <span class="text-cosmic-gradient">Unforgettable</span>
+          </h2>
+          <p class="mt-4 text-slate-400 text-sm sm:text-base leading-relaxed">
+            Need a bold new logo, a sleek website, or a gripping story script? Send a message and let's bring your vision into orbit.
+          </p>
+
+          <!-- Social / Direct Links -->
+          <div class="mt-8 space-y-3">
+            <a href="https://www.fiverr.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-400/50 transition text-sm text-slate-200">
+              <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">F</span>
+              <span>Hire on Fiverr</span>
+            </a>
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 hover:border-purple-400/50 transition text-sm text-slate-200">
+              <span class="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-300 flex items-center justify-center font-bold">GH</span>
+              <span>GitHub — Saturn King World of Creation</span>
+            </a>
+            <a href="mailto:hello@saturnking.creative" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 hover:border-cyan-400/50 transition text-sm text-slate-200">
+              <span class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-300 flex items-center justify-center font-bold">@</span>
+              <span>hello@saturnking.creative</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Contact Form -->
+        <div class="lg:col-span-7">
+          <form id="contactForm" class="glass-card rounded-3xl p-6 sm:p-9 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Your Name</label>
+                <input type="text" id="name" required placeholder="e.g. Alex Nova" class="w-full px-4 py-3 rounded-xl bg-[#090914]/80 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition" />
+              </div>
+              <div>
+                <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Email Address</label>
+                <input type="email" id="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-[#090914]/80 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition" />
+              </div>
+            </div>
+
+            <div>
+              <label for="projectType" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Project Type</label>
+              <select id="projectType" class="w-full px-4 py-3 rounded-xl bg-[#090914]/80 border border-white/15 text-white focus:outline-none focus:border-purple-400 transition">
+                <option value="Bold Logo Design">Bold Logo Design</option>
+                <option value="Web Design & Layout">Web Design & Layout</option>
+                <option value="Visual Storytelling / Script">Visual Storytelling / Script</option>
+                <option value="Full Creative Package">Full Creative Package</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Project Details</label>
+              <textarea id="message" rows="4" required placeholder="Tell me about your idea, vibe, and timeline..." class="w-full px-4 py-3 rounded-xl bg-[#090914]/80 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-full font-bold text-[#090914] bg-gradient-to-r from-[#FFD700] via-[#A855F7] to-[#06B6D4] shadow-[0_0_24px_rgba(168,85,247,0.4)] hover:scale-[1.02] transition">
+              Send Message
+            </button>
+
+            <!-- Client-Side Confirmation Banner -->
+            <div id="formSuccess" class="hidden rounded-2xl border border-emerald-400/40 bg-emerald-500/15 px-4 py-3.5 text-sm text-emerald-200 font-medium text-center">
+              Message received! Saturn King will get back to you soon.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="relative z-10 border-t border-white/10 bg-[#090914]/90 py-8 px-4 text-center">
+    <p class="text-sm text-slate-400">
+      © 2026 <span class="text-amber-400 font-semibold">Saturn King — World of Creation</span>. Built to stand out.
+    </p>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-amber-400/40 relative">
+      <button id="closeModalBtn" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 text-white hover:bg-white/20 flex items-center justify-center transition">
+        ✕
+      </button>
+      <div id="modalPreview" class="h-44 rounded-2xl mb-5 overflow-hidden border border-white/10"></div>
+      <span id="modalCategory" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3"></span>
+      <h3 id="modalTitle" class="font-display text-2xl font-bold text-white"></h3>
+      <p id="modalDescription" class="mt-3 text-sm text-slate-300 leading-relaxed"></p>
+      <div id="modalHighlights" class="mt-5 flex flex-wrap gap-2"></div>
+      <div class="mt-6 flex justify-end">
+        <a href="#contact" id="modalCta" class="px-6 py-2.5 rounded-full text-sm font-bold text-[#090914] bg-gradient-to-r from-[#FFD700] to-[#06B6D4] hover:scale-105 transition">
+          Request Similar Work
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE JAVASCRIPT -->
+  <script>
+    // Portfolio Items Data with Custom Inline SVG Artwork (No external broken links)
+    const portfolioProjects = [
+      {
+        id: 1,
+        title: "Solaris Crown Identity",
+        category: "logos",
+        label: "Logo Design",
+        badgeClass: "bg-amber-400/20 text-amber-300 border border-amber-400/30",
+        description: "A bold, vibrant emblem created for a digital creator brand seeking royal energy paired with futuristic geometry.",
+        highlights: ["Custom Vector Mark", "Gold & Cosmic Palette", "Social Avatar Kit"],
+        artwork: `
+          <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#1f1340] via-[#0f0c29] to-[#2e1a05] relative">
+            <svg viewBox="0 0 240 160" class="w-full h-full">
+              <circle cx="120" cy="80" r="52" fill="#FFD700" opacity="0.14"/>
+              <path d="M72 108L88 54L120 78L152 54L168 108H72Z" fill="url(#crownG)" stroke="#FFD700" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="120" cy="80" r="64" stroke="#A855F7" stroke-width="2" stroke-dasharray="6 6"/>
+              <defs><linearGradient id="crownG" x1="72" y1="54" x2="168" y2="108" gradientUnits="userSpaceOnUse"><stop stop-color="#FFD700"/><stop offset="1" stop-color="#A855F7"/></linearGradient></defs>
+            </svg>
+          </div>`
+      },
+      {
+        id: 2,
+        title: "NeonPulse Landing Page",
+        category: "web",
+        label: "Web Design",
+        badgeClass: "bg-purple-500/20 text-purple-300 border border-purple-400/30",
+        description: "A sleek, mobile-first dark UI showcase designed for fast loading, bold typography, and effortless conversion.",
+        highlights: ["Responsive Grid", "Glassmorphism UI", "Dark Mode Ready"],
+        artwork: `
+          <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#0f0c29] via-[#1e1b4b] to-[#083344] p-5">
+            <div class="w-full h-full rounded-xl border border-cyan-400/30 bg-[#090914]/90 p-3 flex flex-col justify-between shadow-lg">
+              <div class="flex gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span><span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span></div>
+              <div class="space-y-2">
+                <div class="h-3 w-3/4 rounded bg-gradient-to-r from-amber-400 to-purple-500"></div>
+                <div class="h-2 w-1/2 rounded bg-white/20"></div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="h-8 rounded bg-purple-500/25 border border-purple-400/30"></div>
+                <div class="h-8 rounded bg-cyan-500/25 border border-cyan-400/30"></div>
+                <div class="h-8 rounded bg-amber-500/25 border border-amber-400/30"></div>
+              </div>
+            </div>
+          </div>`
+      },
+      {
+        id: 3,
+        title: "The Whispering Baobab",
+        category: "stories",
+        label: "Visual Story",
+        badgeClass: "bg-cyan-500/20 text-cyan-300 border border-cyan-400/30",
+        description: "A 15-stage African folktale arc blending timeless mystery, rhythmic pacing, and vivid visual cues for short-form video.",
+        highlights: ["15-Stage Arc", "Narration Script", "Scene Prompts"],
+        artwork: `
+          <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#071925] via-[#130f30] to-[#261132]">
+            <svg viewBox="0 0 240 160" class="w-full h-full">
+              <circle cx="176" cy="46" r="24" fill="#FFD700" opacity="0.85"/>
+              <path d="M98 148C105 110 104 88 92 70M142 148C135 110 136 88 148 70" stroke="#06B6D4" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="120" cy="68" rx="54" ry="26" fill="#A855F7" opacity="0.45"/>
+              <path d="M20 148H220" stroke="#FFD700" stroke-width="2" opacity="0.5"/>
+            </svg>
+          </div>`
+      },
+      {
+        id: 4,
+        title: "VoltX Streetwear Mark",
+        category: "logos",
+        label: "Logo Design",
+        badgeClass: "bg-amber-400/20 text-amber-300 border border-amber-400/30",
+        description: "High-energy lightning emblem engineered for bold merchandise prints, stickers, and social media branding.",
+        highlights: ["Bold Contrast", "Print-Ready", "Apparel Mockup"],
+        artwork: `
+          <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#2b1055] via-[#090914] to-[#064e3b]">
+            <svg viewBox="0 0 240 160" class="w-full h-full">
+              <polygon points="132,20 76,88 118,88 108,140 164,72 122,72" fill="#06B6D4" stroke="#FFD700" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+          </div>`
+      },
+      {
+        id: 5,
+        title: "Midnight Orbit Studio",
+        category: "web",
+        label: "Web Design",
+        badgeClass: "bg-purple-500/20 text-purple-300 border border-purple-400/30",
+        description: "One-page portfolio blueprint featuring glowing card hovers, category filtering, and a clean inquiry flow.",
+        highlights: ["Filterable Grid", "Smooth Scroll", "Mobile First"],
+        artwork: `
+          <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#0f0c29] via-[#241247] to-[#090914]">
+            <svg viewBox="0 0 240 160" class="w-full h-full">
+              <ellipse cx="120" cy="80" rx="84" ry="26" transform="rotate(-14 120 80)" stroke="#06B6D4" stroke-width="3"/>
+              <circle cx="120" cy="80" r="28" fill="url(#orbG)"/>
+              <circle cx="192" cy="60" r="7" fill="#FFD700"/>
+              <defs><radialGradient id="orbG"><stop stop-color="#FFD700"/><stop offset="1" stop-color="#A855F7"/></radialGradient></defs>
+            </svg>
+          </div>`
+      },
+      {
+        id: 6,
+        title: "Room 404: Last Signal",
+        category: "stories",
+        label: "Horror Script",
+        badgeClass: "bg-cyan-500/20 text-cyan-300 border border-cyan-400/30",
+        description: "A tight, spine-tingling short horror video script built with punchy audio cues and a twist ending viewers replay.",
+        highlights: ["60-Second Pacing", "Audio Cues", "Plot Twist"],
+        artwork: `
+          <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#1f0a1f] via-[#090914] to-[#0c1a2e]">
+            <svg viewBox="0 0 240 160" class="w-full h-full">
+              <rect x="78" y="24" width="84" height="112" rx="10" stroke="#A855F7" stroke-width="3" fill="#0f0c29"/>
+              <circle cx="120" cy="76" r="18" stroke="#06B6D4" stroke-width="2.5"/>
+              <path d="M108 76H132M120 64V88" stroke="#FFD700" stroke-width="2"/>
+            </svg>
+          </div>`
+      }
+    ];
+
+    const portfolioGrid = document.getElementById('portfolioGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function renderPortfolio(filter = 'all') {
+      const items = filter === 'all'
+        ? portfolioProjects
+        : portfolioProjects.filter(p => p.category === filter);
+
+      portfolioGrid.innerHTML = items.map(project => `
+        <article data-id="${project.id}" class="portfolio-card glass-card rounded-3xl overflow-hidden cursor-pointer group flex flex-col">
+          <div class="h-44 overflow-hidden relative">
+            ${project.artwork}
+            <div class="absolute inset-0 bg-[#090914]/0 group-hover:bg-[#090914]/35 transition flex items-center justify-center">
+              <span class="opacity-0 group-hover:opacity-100 transition px-4 py-1.5 rounded-full text-xs font-bold bg-white text-[#090914]">View Details</span>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${project.badgeClass}">
+                ${project.label}
+              </span>
+              <h3 class="font-display text-lg font-bold text-white mt-3 group-hover:text-amber-300 transition">${project.title}</h3>
+              <p class="mt-2 text-xs sm:text-sm text-slate-400 line-clamp-2">${project.description}</p>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.portfolio-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const proj = portfolioProjects.find(p => p.id === Number(card.dataset.id));
+          openModal(proj);
+        });
+      });
+    }
+
+    // Filter Tab Click Handlers
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderPortfolio(btn.dataset.filter);
+      });
+    });
+
+    // Modal Controls
+    const modal = document.getElementById('projectModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function openModal(project) {
+      document.getElementById('modalPreview').innerHTML = project.artwork;
+      const cat = document.getElementById('modalCategory');
+      cat.textContent = project.label;
+      cat.className = `inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3 ${project.badgeClass}`;
+      document.getElementById('modalTitle').textContent = project.title;
+      document.getElementById('modalDescription').textContent = project.description;
+      document.getElementById('modalHighlights').innerHTML = project.highlights
+        .map(tag => `<span class="px-3 py-1 rounded-full text-xs bg-white/10 text-slate-200 border border-white/10">${tag}</span>`)
+        .join('');
+      modal.classList.remove('hidden');
+    }
+
+    closeModalBtn.addEventListener('click', () => modal.classList.add('hidden'));
+    document.getElementById('modalCta').addEventListener('click', () => modal.classList.add('hidden'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Contact Form Submission (Client-Side Confirmation)
+    const contactForm = document.getElementById('contactForm');
+    const formSuccess = document.getElementById('formSuccess');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formSuccess.classList.remove('hidden');
+      contactForm.reset();
+      setTimeout(() => {
+        formSuccess.classList.add('hidden');
+      }, 6000);
+    });
+
+    // Initial Render
+    renderPortfolio('all');
+  </script>
+</body>
+</html>
+```
